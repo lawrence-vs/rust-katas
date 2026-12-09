@@ -139,6 +139,7 @@ flowchart TD
     k31["31 capstone: a concurrent cache"]
     k45["45 capstone: a mini order book"]
     k60["60 capstone: an async feed with parallel depth"]
+    k155["155 capstone: a CSV ingest pipeline"]
     k66["66 a hand-written future that never wakes"]
   end
 
@@ -326,6 +327,13 @@ flowchart TD
   k15 --> k96
   k22 --> k96
   k62 --> k96
+  k36 --> k155
+  k69 --> k155
+  k70 --> k155
+  k71 --> k155
+  k72 --> k155
+  k104 --> k155
+  k125 --> k155
   k50 --> k170
   k73 --> k170
   k96 --> k170
@@ -431,7 +439,7 @@ flowchart TD
   class k24,k25,k52,k202 websockets
   class k26,k27,k165,k166,k169,k179 grpc
   class k28,k29,k30 unsafe
-  class k31,k45,k60 capstone
+  class k31,k45,k60,k155 capstone
   class k42,k46,k70,k87,k168 money
   class k47 quotes
   class k48 routing
@@ -594,6 +602,7 @@ Colours: ownership red · lifetimes orange · errors yellow · api-design green 
 | [45 capstone: a mini order book](katas/capstone/45-expert-mini-order-book) | expert | Price levels in a `BTreeMap`, FIFO per level, whole-tick prices: best price first, partial fills rest, cancels drop empty levels. | 42, 34 |
 | [66 async: a hand-written future that never wakes](katas/async/66-expert-hand-written-future) | expert | `poll` returning `Pending` must store `cx.waker().clone()` (the latest one) so the event can wake it; otherwise the task hangs forever. | 17, 41 |
 | [60 capstone: an async feed with parallel depth](katas/capstone/60-expert-async-feed-parallel-depth) | expert | Validate JSON into typed values at the edge, bound the queue, run rayon off the runtime with spawn_blocking, and drain before shutdown. | 10, 20, 21, 52 |
+| [155 capstone: a CSV ingest pipeline](katas/capstone/155-expert-csv-ingest-pipeline) | expert | Trim and tolerate ragged rows, parse exact four-place decimals without a float, make overflow an error in every profile, stream the input, send bad rows with line and field to a separate writer, and return write errors. | 36, 69, 70, 71, 72, 104, 125 |
 | [216 async: an idle timer that resets only on progress](katas/async/216-advanced-idle-timer-reset-by-progress) | advanced | One timer outside the `select!` loop, reset only when a frame parses; a timeout made per pass never fires while a heartbeat keeps the loop busy. | 58, 65 |
 | [217 resilience: a backoff capped at every attempt](katas/resilience/217-intermediate-backoff-cap-and-reset) | intermediate | Exponential delay is `min(base * 2^n, max)` for every `n`: clamp the delay, not the exponent, and prove it with a property test. | 90 |
 | [218 errors: a lost reply must not be retried](katas/errors/218-advanced-reply-lost-not-retried) | advanced | Tag each error by phase: before the write is retryable, after it is `ReplyLost`, because the order may already have executed. | 08 |
