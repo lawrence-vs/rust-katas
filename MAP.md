@@ -14,6 +14,7 @@ flowchart TD
     k32["32 str, not String"]
     k33["33 a status string to an enum"]
     k34["34 entry, not contains_key"]
+    k125["125 str slice off a char boundary"]
     k35["35 iterate, don't index"]
     k36["36 test the edges"]
     k124["124 let underscore swallows the error"]
@@ -270,6 +271,7 @@ flowchart TD
   k08 --> k69
   k35 --> k69
   k32 --> k70
+  k32 --> k125
   k42 --> k70
   k08 --> k71
   k13 --> k71
@@ -456,7 +458,7 @@ flowchart TD
   class k38 smartpointers
   class k35 iterators
   class k36,k53,k161,k162,k163,k205 testing
-  class k34,k74,k203 collections
+  class k34,k74,k203,k125 collections
   class k104,k180,k181,k182,k183,k184,k185 projectstructure
   class k167 statics
   class k171,k172,k173 cache
@@ -478,6 +480,7 @@ Colours: ownership red · lifetimes orange · errors yellow · api-design green 
 | [32 strings: `&str`, not `String`](katas/strings/32-beginner-str-not-string) | beginner | Borrow text as `&str`; UTF-8 chars are 1–4 bytes, so count and cut with `chars()`/`char_indices()`, not `len()` and byte ranges. | 01 |
 | [33 enums: a status string to an enum](katas/enums/33-beginner-status-string-to-enum) | beginner | Parse a status string once into an enum, then `match` every variant: a typo or a new status becomes a compile error. | — |
 | [34 collections: entry, not contains_key](katas/collections/34-beginner-entry-not-contains) | beginner | One `entry` lookup instead of `contains_key`/`get_mut` then `insert`: no second hash, no borrow fight. | 01 |
+| [125 collections: str slicing panics off a char boundary](katas/collections/125-beginner-str-slice-char-boundary-panic) | beginner | `len()` and `&s[..n]` count bytes, so a non-ASCII name panics or miscounts; cut at a char boundary and count with `chars()`. | 32 |
 | [35 iterators: iterate, don't index](katas/iterators/35-beginner-iterate-dont-index) | beginner | An index loop makes you write the bounds; `iter().filter().map().sum()` has none to get wrong. | 01 |
 | [36 testing: test the edges](katas/testing/36-beginner-test-the-edges) | beginner | Edges (empty, overflow, rounding) go in a table of cases; `#[should_panic(expected = "...")]` checks the panic is the promised one, not any panic. | 07, 35 |
 | [91 cli: clap derive, not hand-parsed args](katas/cli/91-beginner-clap-derive) | beginner | Arguments as a `#[derive(Parser)]` struct with typed fields, defaults and range/enum validation; tests call `try_parse_from`, never `env::args`. | 07, 33 |

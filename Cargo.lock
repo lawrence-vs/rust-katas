@@ -1326,6 +1326,10 @@ name = "kata-closures-37"
 version = "0.1.0"
 
 [[package]]
+name = "kata-collections-125"
+version = "0.1.0"
+
+[[package]]
 name = "kata-collections-191"
 version = "0.1.0"
 
