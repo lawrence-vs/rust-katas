@@ -27,6 +27,7 @@ members = [
     "katas/capstone/60-expert-async-feed-parallel-depth",
     "katas/cli/91-beginner-clap-derive",
     "katas/closures/37-intermediate-fnonce-too-strict",
+    "katas/collections/125-beginner-str-slice-char-boundary-panic",
     "katas/collections/191-intermediate-dijkstra-max-heap",
     "katas/collections/203-intermediate-recursive-dfs-overflows-the-stack",
     "katas/collections/210-intermediate-f64-not-hashable",
@@ -177,7 +178,7 @@ rayon = "=1.12.0"
 rust_decimal = { version = "=1.43.0", default-features = false }
 secrecy = "=0.10.3"
 serde = "=1.0.229"
-serde_json = "=1.0.154"
+serde_json = "=1.0.157"
 sha2 = "=0.10.9"
 sqlx = { version = "=0.8.6", default-features = false }
 statig = "0.4.1"
