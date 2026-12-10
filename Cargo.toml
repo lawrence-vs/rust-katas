@@ -157,6 +157,7 @@ members = [
     "katas/capstone/215-expert-slab-fifo-cancel",
     "katas/unsafe/215-intermediate-cxx-source-not-built",
     "katas/async/234-intermediate-lazy-future-does-nothing",
+    "katas/async/235-advanced-stale-waker-after-repoll",
 ]
 exclude = [
     "katas/project-structure/182-intermediate-pub-use-facade-hides-module-layout",
