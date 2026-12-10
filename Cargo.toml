@@ -159,6 +159,7 @@ members = [
     "katas/async/234-intermediate-lazy-future-does-nothing",
     "katas/async/235-advanced-stale-waker-after-repoll",
     "katas/async/237-intermediate-spawn-needs-static-move",
+    "katas/async/238-intermediate-channel-never-closes-with-stray-sender",
 ]
 exclude = [
     "katas/project-structure/182-intermediate-pub-use-facade-hides-module-layout",
