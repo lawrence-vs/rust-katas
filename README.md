@@ -196,3 +196,4 @@ Kata links go live as each kata merges.
 | async | [219 advanced: a token cache that fetches once](katas/async/219-advanced-token-cache-single-flight) | kraken-cli `crates/kraken-ws/src/token.rs` (MIT); tokio `Mutex` docs; kata 17 |
 | ownership | [220 intermediate: a match arm that holds the borrow](katas/ownership/220-intermediate-match-holds-the-borrow) | kraken-cli `crates/kraken-ws/src/connection.rs` (MIT); NLL RFC 2094; kata 05 |
 | async | [221 advanced: a drop guard that cancels its worker too early](katas/async/221-advanced-cancellation-drop-guard-outlived) | kraken-cli `crates/kraken-ws/src/connection.rs` (MIT); tokio-util `DropGuard` docs; kata 58 |
+| capstone | [155 expert: capstone: a CSV ingest pipeline](katas/capstone/155-expert-csv-ingest-pipeline) | csv `ReaderBuilder` docs; The Rust Reference, overflow; own design (ledger import) |

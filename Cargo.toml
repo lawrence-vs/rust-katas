@@ -25,6 +25,7 @@ members = [
     "katas/capstone/31-expert-concurrent-cache",
     "katas/capstone/45-expert-mini-order-book",
     "katas/capstone/60-expert-async-feed-parallel-depth",
+    "katas/capstone/155-expert-csv-ingest-pipeline",
     "katas/cli/91-beginner-clap-derive",
     "katas/closures/37-intermediate-fnonce-too-strict",
     "katas/collections/125-beginner-str-slice-char-boundary-panic",

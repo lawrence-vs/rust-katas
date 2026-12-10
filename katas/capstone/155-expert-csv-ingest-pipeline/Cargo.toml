@@ -1,0 +1,8 @@
+[package]
+name = "kata-capstone-155"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+csv = { workspace = true }
+thiserror = { workspace = true }
