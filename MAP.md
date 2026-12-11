@@ -16,6 +16,7 @@ flowchart TD
     k34["34 entry, not contains_key"]
     k125["125 str slice off a char boundary"]
     k35["35 iterate, don't index"]
+    k128["128 longest prefix, not first match"]
     k36["36 test the edges"]
     k124["124 let underscore swallows the error"]
     k91["91 clap derive, not hand-parsed args"]
@@ -153,6 +154,7 @@ flowchart TD
   k35 --> k203
   k74 --> k203
   k01 --> k35
+  k35 --> k128
   k03 --> k06
   k07 --> k08
   k07 --> k123
@@ -454,7 +456,7 @@ flowchart TD
   class k89 observability
   class k90,k97,k177,k217 resilience
   class k91 cli
-  class k93,k94 net
+  class k93,k94,k128 net
   class k54 por
   class k55 latency
   class k44 macros
@@ -490,6 +492,7 @@ Colours: ownership red · lifetimes orange · errors yellow · api-design green 
 | [34 collections: entry, not contains_key](katas/collections/34-beginner-entry-not-contains) | beginner | One `entry` lookup instead of `contains_key`/`get_mut` then `insert`: no second hash, no borrow fight. | 01 |
 | [125 collections: str slicing panics off a char boundary](katas/collections/125-beginner-str-slice-char-boundary-panic) | beginner | `len()` and `&s[..n]` count bytes, so a non-ASCII name panics or miscounts; cut at a char boundary and count with `chars()`. | 32 |
 | [35 iterators: iterate, don't index](katas/iterators/35-beginner-iterate-dont-index) | beginner | An index loop makes you write the bounds; `iter().filter().map().sum()` has none to get wrong. | 01 |
+| [128 net: longest prefix match, not first match](katas/net/128-beginner-longest-prefix-match-not-first) | beginner | `find` returns the first route that contains the address, so a /8 listed first beats a /24; keep every match and take the longest prefix, and build the /0 mask without shifting by 32. | 35 |
 | [36 testing: test the edges](katas/testing/36-beginner-test-the-edges) | beginner | Edges (empty, overflow, rounding) go in a table of cases; `#[should_panic(expected = "...")]` checks the panic is the promised one, not any panic. | 07, 35 |
 | [91 cli: clap derive, not hand-parsed args](katas/cli/91-beginner-clap-derive) | beginner | Arguments as a `#[derive(Parser)]` struct with typed fields, defaults and range/enum validation; tests call `try_parse_from`, never `env::args`. | 07, 33 |
 | [92 security: a secret that never reaches Debug](katas/security/92-beginner-secrecy-no-leak) | beginner | A key in a String is one {:?} away from a log; SecretString redacts it in Debug, and expose_secret() marks the one place it's read. | 07, 10 |
